@@ -53,7 +53,7 @@ int getWeight(Graph* g, const char* label1, const char* label2) {
     List *listaLabel = par->value;
     Edge *aux = list_first(listaLabel);
     while(aux != NULL){
-        if(is_equal_string(aux->target, &label2)) return (int)aux->weight;
+        if(is_equal_string(aux->target, *label2)) return aux->weight;
         aux = list_next(listaLabel);
     }
     // Si no existe el origen o terminamos de iterar sin encontrar el destino
