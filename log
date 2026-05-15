@@ -239,3 +239,17 @@ graph.c:55:11: note: ‘aux’ was declared here
       |           ^~~
 cc1: all warnings being treated as errors
 cb4410d
+Fri May 15 10:10:53 PM UTC 2026: 
+ graph.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:5:
+graph.c: In function ‘addEdge’:
+graph.c:56:17: error: ‘aux’ may be used uninitialized [-Werror=maybe-uninitialized]
+   56 |     aux->target = strdup(dest);
+      |     ~~~~~~~~~~~~^~~~~~~~~~~~~~
+graph.c:55:11: note: ‘aux’ was declared here
+   55 |     Edge *aux;
+      |           ^~~
+cc1: all warnings being treated as errors
+841f710
