@@ -253,3 +253,26 @@ graph.c:55:11: note: ‘aux’ was declared here
       |           ^~~
 cc1: all warnings being treated as errors
 841f710
+Fri May 15 10:12:36 PM UTC 2026: 
+ graph.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:5:
+graph.c: In function ‘addEdge’:
+graph.c:56:8: error: invalid type argument of ‘->’ (have ‘Edge’)
+   56 |     aux->target = strdup(dest);
+      |        ^~
+graph.c:57:8: error: invalid type argument of ‘->’ (have ‘Edge’)
+   57 |     aux->weight = weight;
+      |        ^~
+graph.c:58:31: error: incompatible type for argument 2 of ‘list_pushBack’
+   58 |     list_pushBack(pos->value, aux);
+      |                               ^~~
+      |                               |
+      |                               Edge
+In file included from graph.h:4,
+                 from graph.c:6:
+list.h:20:35: note: expected ‘void *’ but argument is of type ‘Edge’
+   20 | void list_pushBack(List *L, void *dato);
+      |                             ~~~~~~^~~~
+e990796
