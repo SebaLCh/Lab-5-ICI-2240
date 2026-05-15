@@ -95,3 +95,22 @@ Fri May 15 10:03:48 PM UTC 2026:
  1 file changed, 1 insertion(+), 1 deletion(-)
  tests:  0|0
 dc7de88
+Fri May 15 10:05:50 PM UTC 2026: 
+ graph.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+Compilation failed
+In file included from test.c:5:
+graph.c: In function ‘addEdge’:
+graph.c:52:49: error: ‘label’ undeclared (first use in this function)
+   52 |     MapPair *pos = map_search(g->adjacencyMap, &label);
+      |                                                 ^~~~~
+graph.c:52:49: note: each undeclared identifier is reported only once for each function it appears in
+graph.c:56:17: error: assignment discards ‘const’ qualifier from pointer target type [-Werror=discarded-qualifiers]
+   56 |     aux->target = dest;
+      |                 ^
+graph.c:58:5: error: implicit declaration of function ‘list_insert’; did you mean ‘list_next’? [-Wimplicit-function-declaration]
+   58 |     list_insert(pos->value, aux);
+      |     ^~~~~~~~~~~
+      |     list_next
+cc1: all warnings being treated as errors
+c4affab

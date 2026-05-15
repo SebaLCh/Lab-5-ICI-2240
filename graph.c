@@ -49,6 +49,14 @@ void addNode(Graph* g, const char* label) {
 
 void addEdge(Graph* g, const char* src, const char* dest, int weight) {
     if (!g || !src || !dest) return;
+    MapPair *pos = map_search(g->adjacencyMap, &label);
+    if(pos == NULL) return;
+
+    Edge *aux;
+    aux->target = dest;
+    aux->weight = weight;
+    list_insert(pos->value, aux);
+    return;
 
 }
 
