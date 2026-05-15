@@ -38,7 +38,7 @@ Graph* createGraph() {
 void addNode(Graph* g, const char* label) {
     if (!g || !label) return;
     MapPair *pos = map_search(g->adjacencyMap, &label);
-    if(pos == NULL) return;
+    if(pos != NULL) return;
 
     List *listaEdge = list_create();
     map_insert(g->adjacencyMap, strdup(label), listaEdge);
