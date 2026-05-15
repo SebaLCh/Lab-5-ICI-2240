@@ -27,11 +27,23 @@ int is_equal_string(void *key1, void *key2) {
  * ========================================= */
 
 Graph* createGraph() {
-    return NULL;
+    Graph *grafo = (Graph *)malloc(sizeof(Graph));
+    if(grafo == NULL) return NULL;
+
+    grafo->adjacencyMap = map_create(is_equal_string);
+    return grafo;
+
 }
 
 void addNode(Graph* g, const char* label) {
     if (!g || !label) return;
+    MapPair *pos = map_search(g->adjacencyMap, &label);
+    if(pos == NULL) return;
+
+    List *listaEdge = list_create();
+    map_insert(g->adjacencyMap, strdup(label), listaEdge);
+
+    return;
 
 }
 
