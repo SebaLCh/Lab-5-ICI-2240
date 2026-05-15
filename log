@@ -195,3 +195,20 @@ graph.c:56:17: error: assignment to ‘char *’ from incompatible pointer type 
    56 |     aux->target = &dest;
       |                 ^
 e30c878
+Fri May 15 10:09:00 PM UTC 2026: 
+ graph.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:5:
+graph.c: In function ‘addEdge’:
+graph.c:56:17: error: assignment discards ‘const’ qualifier from pointer target type [-Werror=discarded-qualifiers]
+   56 |     aux->target = dest;
+      |                 ^
+graph.c:56:17: error: ‘aux’ may be used uninitialized [-Werror=maybe-uninitialized]
+   56 |     aux->target = dest;
+      |     ~~~~~~~~~~~~^~~~~~
+graph.c:55:11: note: ‘aux’ was declared here
+   55 |     Edge *aux;
+      |           ^~~
+cc1: all warnings being treated as errors
+2908017
