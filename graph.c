@@ -52,10 +52,10 @@ void addEdge(Graph* g, const char* src, const char* dest, int weight) {
     MapPair *pos = map_search(g->adjacencyMap, &src);
     if(pos == NULL) return;
 
-    Edge aux;
-    aux->target = dest;
+    Edge *aux;
+    aux->target = &dest;
     aux->weight = weight;
-    list_pushBack(pos->value, (void *)aux);
+    list_pushBack(pos->value, aux);
     return;
 
 }
