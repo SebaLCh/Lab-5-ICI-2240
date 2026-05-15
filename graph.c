@@ -55,7 +55,7 @@ void addEdge(Graph* g, const char* src, const char* dest, int weight) {
     Edge aux;
     aux->target = dest;
     aux->weight = weight;
-    list_pushBack(pos->value, aux);
+    list_pushBack(pos->value, (void *)aux);
     return;
 
 }
