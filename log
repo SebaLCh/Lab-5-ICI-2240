@@ -276,3 +276,17 @@ list.h:20:35: note: expected ‘void *’ but argument is of type ‘Edge’
    20 | void list_pushBack(List *L, void *dato);
       |                             ~~~~~~^~~~
 e990796
+Fri May 15 10:15:21 PM UTC 2026: 
+ graph.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:5:
+graph.c: In function ‘addEdge’:
+graph.c:56:17: error: ‘aux’ may be used uninitialized [-Werror=maybe-uninitialized]
+   56 |     aux->target = strdup(dest);
+      |     ~~~~~~~~~~~~^~~~~~~~~~~~~~
+graph.c:55:11: note: ‘aux’ was declared here
+   55 |     Edge *aux;
+      |           ^~~
+cc1: all warnings being treated as errors
+4a9bbfa
